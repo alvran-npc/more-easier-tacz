@@ -3,5 +3,5 @@
 .vscode/
 run/
 **/build/
-config/
+/config/
 *.iml

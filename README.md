@@ -175,3 +175,8 @@ For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` 
 - The Armory GunTech Table model retains the connected lower steel skid between the four feet to close the open ground gaps visible below the workbench.
 - The shop screen is a layered metal console with a three-panel preview/catalogue/details layout, recessed glass-like item preview, beveled controls, corner rivets, selected-row illumination, mouse-hover highlights and the vanilla `UI_BUTTON_CLICK` sound for UI interactions.
 - Guns can be filtered by dynamically populated categories: All, AR, Shotgun, LMG, SMG, Sniper, Pistol, Launcher and Other. Empty categories are hidden. Ammo remains in one combined list without subcategories.
+
+
+### Git ignore note (0.0.3 source fix)
+
+The root `.gitignore` now ignores only the runtime `/config/` directory. It no longer ignores Java package folders named `config`, such as `neoforge/src/main/java/com/example/moreeasiertacz/config/ShopConfig.java`. This is required for GitHub Actions to compile the NeoForge module.
