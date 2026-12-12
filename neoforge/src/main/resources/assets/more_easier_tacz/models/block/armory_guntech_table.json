@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "more_easier_tacz:block/armory_guntech_table"
-  }
-}
