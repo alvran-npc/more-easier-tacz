@@ -1,0 +1,177 @@
+# More Easier TACZ
+
+## Version 0.0.3 changes
+
+- Replaced the previous maid magazine auto-top-up behavior with the `Spatial Maid Ammo` token. The token is a plain item recognized only by the optional Touhou Little Maid compatibility module; it is not a TACZ ammo item or ammo box, so players and regular mobs cannot use it. With the token in a maid's available inventory, a magazine-fed TACZ weapon is refilled only when its magazine reaches zero, preserving normal firing cadence and the gun's empty-magazine/reload cooldown.
+- Added `Spatial Ammo Box`, a TACZ `IAmmoBox` compatible item. Right-click an ammo stack in an inventory slot while holding the box to bind one ammo type. It does not consume the sample ammo stack and behaves like a single-type creative ammo box: TACZ can draw that ammo indefinitely.
+- Added `Netherite Ammo Box`, a normal TACZ-compatible ammo box that stores one ammo type and consumes the stored count on reload. It can be filled and unloaded like TACZ's official box. Its effective storage limit is `Integer.MAX_VALUE` (2,147,483,647 rounds), because TACZ's `IAmmoBox` contract stores the count as a Java `int`; this is a technical cap rather than a practical gameplay capacity. When upgrading a Diamond Ammo Box, the crafting event transfers its stored ammo ID and count into the Netherite result.
+- Added recipes for all three items. The Spatial Maid Ammo recipe and its creative-tab entry are gated on Touhou Little Maid being installed. Both player ammo-box upgrade recipes require the TACZ Diamond Ammo Box data component (`Level: 2`).
+
+### Crafting recipes
+
+`Spatial Maid Ammo` (available only when Touhou Little Maid is loaded):
+
+```text
+AAA
+BCB
+XXX
+```
+
+- `A` = Netherite Ingot
+- `B` = Obsidian
+- `C` = Netherite Block
+- `X` = Iron Block
+
+`Spatial Ammo Box` (three TACZ Diamond Ammo Boxes):
+
+```text
+MMM
+CDC
+HHH
+```
+
+- `M` = TACZ Diamond Ammo Box (`tacz:ammo_box`, `Level: 2`)
+- `C` = Netherite Block
+- `D` = Beacon
+- `H` = Nether Star
+
+`Netherite Ammo Box` (Diamond Ammo Box upgrade):
+
+```text
+XBX
+XCX
+XXX
+```
+
+- `X` = Any plank (`#minecraft:planks`)
+- `B` = TACZ Diamond Ammo Box (`tacz:ammo_box`, `Level: 2`)
+- `C` = Netherite Upgrade Smithing Template
+
+The item icons, item models, and English/Indonesian tooltips are included in the resource pack.
+
+## Compatibility and implementation notes
+
+- Target: Minecraft 1.21.1, Java 21, NeoForge. TACZ remains a required dependency; Touhou Little Maid remains optional.
+- TACZ's 1.21.1 `IAmmoBox`/`AmmoBoxItemDataAccessor` API stores ammo ID and count in the item's `minecraft:custom_data` component. The two player-facing boxes implement that API so TACZ's own gun reload/reserve search can recognize them. The Spatial Maid Ammo remains a plain token and is handled only by the isolated maid compatibility hook.
+- `Spatial Ammo Box` is bound to one ammo type at a time, matching the official box's normal type-binding model. It is not an all-ammo-type creative box.
+- `Netherite Ammo Box` also stores one ammo type at a time, consumes ammunition as it is reloaded, and uses the normal TACZ ammo item builders to return stored ammunition to the inventory.
+- `Spatial Maid Ammo` only applies to `EntityMaid`. The optional compatibility class is loaded by reflection only after `touhou_little_maid` is detected. It checks the maid's available inventory and is server-side.
+- The maid token implementation replenishes a magazine only after it has reached zero, not every tick while firing. This is intended to preserve normal magazine use and reload delays. Custom TACZ feed types, weapons with unusual reload code, and TLM updates should be manually verified.
+
+## Features
+
+### Armory GunTech Table
+
+- Block, BlockItem, creative tab, recipe, block model/state, placeholder texture, self-drop loot table, and pickaxe mineable tag.
+- Server opens the menu. The client sends only a menu button ID; the server recomputes the TACZ entry, validates the current currency and item availability, charges emeralds/diamonds, and gives the registered TACZ item.
+- Full inventories do not delete purchases: remaining output is dropped at the player's feet.
+- Guns and ammo are built using TACZ's `GunItemBuilder` and `AmmoItemBuilder`, not unrelated attachments or generic registry listing.
+
+### Armory Dealer
+
+- A dedicated POI and profession use all states of the Armory GunTech Table. Its POI ID is included in `minecraft:acquirable_job_site`, allowing unemployed villagers to discover it.
+- Work sound uses the vanilla weaponsmith sound; a profession texture placeholder is supplied.
+- Villager trade listings are registered for levels 1–5. The actual TACZ catalog is selected lazily when an offer is generated, so packs loaded during server resource/data initialization can be included.
+- Guns are paid with diamonds and ammo with emeralds. Higher levels allow more expensive guns.
+- Vanilla `MerchantOffer` uses max-use, XP, and price-multiplier values so standard villager restocking/XP remains in place.
+
+### Spatial Maid Ammo
+
+The optional compat recognizes the `Spatial Maid Ammo` token in the maid's available inventory. On the server, it only refills an `EntityMaid` main-hand TACZ magazine after the magazine reaches zero. It does not keep the magazine permanently topped up during firing and it does not affect players or ordinary mobs. See the version 0.0.3 compatibility notes above for the intended reload cadence and limitations.
+
+## Manual test checklist
+
+- [ ] Launch Minecraft 1.21.1 with NeoForge, TACZ, and this mod.
+- [ ] Craft/place the Armory GunTech Table and open it with right-click.
+- [ ] Confirm Guns and Ammo tabs populate from the TACZ indexes, including a separately installed gun pack.
+- [ ] Buy a gun with diamonds and verify the gun is a real TACZ `IGun` item.
+- [ ] Buy ammo with emeralds and verify the stack uses the correct TACZ ammo ID.
+- [ ] Fill inventory, buy again, and confirm overflow appears as a dropped item rather than disappearing.
+- [ ] Put an unemployed villager near the table; confirm it claims the workstation and becomes Armory Dealer.
+- [ ] Level the villager and confirm randomized gun/ammo trades unlock across all five levels, restock, and grant XP.
+- [ ] With Touhou Little Maid installed, place `Spatial Maid Ammo` in the maid's available inventory and give her a magazine-fed TACZ gun. Verify the magazine can empty, the normal empty/reload cooldown is respected, and the maid resumes firing without reserve ammo stacks.
+- [ ] Remove `Spatial Maid Ammo` from the maid and verify normal ammunition requirements return.
+- [ ] Confirm a player and an ordinary mob cannot use `Spatial Maid Ammo`.
+- [ ] Put a TACZ ammo stack in an inventory slot, hold `Spatial Ammo Box`, and right-click the ammo stack. Verify the sample ammo is not consumed and the box binds to that ammo type. Place the box in player inventory and reload a matching gun with no loose reserve ammo; verify the ammo count remains infinite.
+- [ ] Try to reload a different-ammo gun with the bound `Spatial Ammo Box`; verify the box does not match the wrong ammo ID.
+- [ ] Hold `Netherite Ammo Box`, right-click loose TACZ ammo to store it, and verify the ammo stack is consumed. Reload a matching gun and confirm the stored count decreases.
+- [ ] Right-click an empty inventory slot while holding `Netherite Ammo Box`; verify stored ammo is returned. Check that a different ammo type cannot be mixed until the box is emptied.
+- [ ] Confirm the Spatial Ammo Box and Netherite Ammo Box recipes accept the TACZ Diamond Ammo Box (Level 2), not the Iron/Gold versions.
+- [ ] Fill a Diamond Ammo Box with a known ammo type and count, upgrade it to Netherite, and confirm the ammo type/count are preserved.
+- [ ] Remove Touhou Little Maid and launch again; confirm the mod loads without a `ClassNotFoundException` for `EntityMaid`, the maid-only recipe is hidden, and the maid-only token does not appear in the creative tab.
+- [ ] Launch a dedicated server to verify no client-only classes are referenced by common/server setup.
+
+## Assumptions and limitations
+
+1. Only NeoForge 1.21.1 is a supported runtime target in this release. The Forge module is deliberately non-publishing until TACZ publishes a compatible Forge 1.21.1 build.
+2. The runtime index APIs confirmed for TACZ 1.21.1 are `TimelessAPI.getAllCommonGunIndex()`, `getAllCommonAmmoIndex()`, `getCommonGunIndex()`, and `getCommonAmmoIndex()`. Attachments are not enumerated.
+3. TACZ stack builders in the 1.21.1 source are `GunItemBuilder` (requires a registry lookup provider) and `AmmoItemBuilder`.
+4. The maid refill event runs after the maid entity tick and replenishes only an empty main-hand TACZ magazine when the Spatial Maid Ammo token exists in `getAvailableInv(true)`. This preserves the ordinary AI empty-magazine cooldown, but custom feed modes and unusual weapons still require game testing.
+5. Build execution is not claimed as verified in this packaged source. Compile/runtime verification requires Gradle dependency resolution and the actual TACZ/Touhou Little Maid jars in a JDK 21 environment.
+
+## Project layout
+
+The complete file-by-file tree is in [`PROJECT_TREE.md`](PROJECT_TREE.md).
+
+## License
+
+MIT. See `LICENSE`.
+
+## Build otomatis melalui GitHub Actions
+
+Project ini sudah menyertakan workflow `.github/workflows/build.yml`. Setelah project diunggah ke repository GitHub:
+
+1. Buka repository GitHub, lalu pilih tab **Actions**.
+2. Pilih workflow **Build More Easier TACZ**.
+3. Klik **Run workflow** → **Run workflow**. Kamu juga bisa memicu build dengan push ke branch `main`.
+4. Tunggu sampai workflow selesai dengan status hijau.
+5. Buka hasil run tersebut, gulir ke bagian **Artifacts**, lalu unduh `more-easier-tacz-neoforge-0.0.3`.
+6. Ekstrak ZIP artifact; file `.jar` ada di dalamnya. Pasang JAR itu ke folder `mods` pada instance NeoForge 1.21.1 bersama dependency TACZ.
+
+Untuk membuat GitHub Release sekaligus melampirkan JAR, buat dan push tag `v0.0.3`:
+
+```bash
+git tag v0.0.3
+git push origin v0.0.3
+```
+
+Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.3.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
+
+**Catatan:** GitHub Actions hanya menjalankan build; ia tidak memperbaiki error kompilasi secara otomatis. Jika build gagal, buka run yang gagal → langkah **Build NeoForge mod** → salin bagian error Gradle untuk diperiksa. Forge 1.21.1 tetap tidak menghasilkan JAR karena TACZ 1.21.1 yang menjadi dependency wajib tidak menyediakan build Forge.
+
+## Troubleshooting GitHub Actions: CurseMaven dependency not found
+
+If Gradle reports that it cannot find `curse.maven:timeless-and-classics-zero-1028108:10115790` or `curse.maven:touhou-little-maid-355044:9881767`, check that the `neoforge` project declares the CurseMaven repository directly in `neoforge/build.gradle`. The NeoForge ModDev plugin can add project-level repositories, which may cause repositories declared only in `settings.gradle` to be ignored when `RepositoriesMode.PREFER_PROJECT` is used. The project now declares:
+
+```gradle
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url = uri('https://www.cursemaven.com')
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+```
+
+The dependency coordinates correspond to the CurseForge file IDs linked in the project: TACZ `10115790` and Touhou Little Maid `9881767`. After pulling this change, rerun the GitHub Actions workflow.
+
+## Troubleshooting GitHub Actions
+
+### `HorizontalDirectionalBlock` requires `codec()`
+
+Minecraft 1.21.1 makes `HorizontalDirectionalBlock#codec()` abstract. Every custom subclass must provide its own `MapCodec`. `ArmoryGunTechTableBlock` now declares `CODEC = simpleCodec(ArmoryGunTechTableBlock::new)` and returns it from `codec()`. If you are updating an older GitHub checkout, replace `neoforge/src/main/java/com/example/moreeasiertacz/block/ArmoryGunTechTableBlock.java` with the version in this source package.
+
+### `MenuScreens.register(...) has private access`
+
+For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` on the mod event bus. Do not call `MenuScreens.register(...)` from `FMLClientSetupEvent`. The source in this project uses `ClientModEvents.registerScreens(RegisterMenuScreensEvent)` for this purpose.
+
+
+## 0.0.3 visual update notes
+
+- The Armory Dealer name is supplied under both `entity.minecraft.villager.armory_dealer` (the 1.21.1 path-only key) and `entity.minecraft.villager.more_easier_tacz.armory_dealer` as a namespaced fallback, in English and Indonesian.
+- Villager and zombie-villager profession overlays use 64x64 transparent villager-UV textures. The new outfit has a shaded teal/slate cloth coat, darker side folds, visible seams, leather reinforcement, a pocket and brass fasteners. Head UVs remain transparent so the biome villager head/hat is not painted over.
+- The Armory GunTech Table model retains the connected lower steel skid between the four feet to close the open ground gaps visible below the workbench.
+- The shop screen is a layered metal console with a three-panel preview/catalogue/details layout, recessed glass-like item preview, beveled controls, corner rivets, selected-row illumination, mouse-hover highlights and the vanilla `UI_BUTTON_CLICK` sound for UI interactions.
+- Guns can be filtered by dynamically populated categories: All, AR, Shotgun, LMG, SMG, Sniper, Pistol, Launcher and Other. Empty categories are hidden. Ammo remains in one combined list without subcategories.

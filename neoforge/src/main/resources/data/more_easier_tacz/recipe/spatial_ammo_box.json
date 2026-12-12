@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "CDC",
+    "HHH"
+  ],
+  "key": {
+    "M": {
+      "type": "neoforge:components",
+      "items": "tacz:ammo_box",
+      "components": {
+        "minecraft:custom_data": {
+          "Level": 2
+        }
+      },
+      "strict": false
+    },
+    "C": {
+      "item": "minecraft:netherite_block"
+    },
+    "D": {
+      "item": "minecraft:beacon"
+    },
+    "H": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "more_easier_tacz:spatial_ammo_box",
+    "count": 1
+  }
+}

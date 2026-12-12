@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XBX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "type": "neoforge:components",
+      "items": "tacz:ammo_box",
+      "components": {
+        "minecraft:custom_data": {
+          "Level": 2
+        }
+      },
+      "strict": false
+    },
+    "C": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    }
+  },
+  "result": {
+    "id": "more_easier_tacz:netherite_ammo_box",
+    "count": 1
+  }
+}
