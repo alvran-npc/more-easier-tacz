@@ -1,5 +1,6 @@
 package com.example.moreeasiertacz.block;
 
+import com.mojang.serialization.MapCodec;
 import com.example.moreeasiertacz.shop.ArmoryShopMenu;
 import com.example.moreeasiertacz.shop.TaczCatalog;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class ArmoryGunTechTableBlock extends HorizontalDirectionalBlock {
+    public static final MapCodec<ArmoryGunTechTableBlock> CODEC =
+            simpleCodec(ArmoryGunTechTableBlock::new);
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
 
     public ArmoryGunTechTableBlock(Properties properties) {
         super(properties);

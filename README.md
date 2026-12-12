@@ -212,6 +212,10 @@ The dependency coordinates correspond to the CurseForge file IDs linked in the p
 
 ## Troubleshooting GitHub Actions
 
+### `HorizontalDirectionalBlock` requires `codec()`
+
+Minecraft 1.21.1 makes `HorizontalDirectionalBlock#codec()` abstract. Every custom subclass must provide its own `MapCodec`. `ArmoryGunTechTableBlock` now declares `CODEC = simpleCodec(ArmoryGunTechTableBlock::new)` and returns it from `codec()`. If you are updating an older GitHub checkout, replace `neoforge/src/main/java/com/example/moreeasiertacz/block/ArmoryGunTechTableBlock.java` with the version in this source package.
+
 ### `MenuScreens.register(...) has private access`
 
 For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` on the mod event bus. Do not call `MenuScreens.register(...)` from `FMLClientSetupEvent`. The source in this project uses `ClientModEvents.registerScreens(RegisterMenuScreensEvent)` for this purpose.
