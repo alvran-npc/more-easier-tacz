@@ -199,3 +199,8 @@ The root `.gitignore` now ignores only the runtime `/config/` directory. It no l
 - The Spatial Ammo Box accepts several ammo types at once. Each ammo stack right-clicked onto the box registers its `IAmmo` ammo ID in `SpatialAmmoTypes`; sample ammunition is deliberately retained. Repeated insertion of the same caliber is ignored with a status message.
 - The spatial box supplies infinite reserve ammo only for IDs recorded in its list. Internally, its `IAmmoBox.isAmmoBoxOfGun` checks the gun's TACZ index ammo ID; `getAmmoCount` returns `Integer.MAX_VALUE` for the non-empty box, and `setAmmoCount` does not consume it. The all-type creative flag remains disabled by default.
 - `Netherite Ammo Box` and `Spatial Maid Ammo` source behavior is intentionally unchanged in this update.
+
+
+## 0.0.4 compile fix
+
+- Corrected the Minecraft 1.21.1 `SlotAccess` import in `SpatialAmmoBoxItem` to `net.minecraft.world.entity.SlotAccess`. The `overrideOtherStackedOnMe` method signature remains unchanged.
