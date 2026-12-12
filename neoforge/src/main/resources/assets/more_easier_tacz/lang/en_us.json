@@ -41,13 +41,17 @@
   "item.more_easier_tacz.spatial_ammo_box": "Spatial Ammo Box",
   "item.more_easier_tacz.netherite_ammo_box": "Netherite Ammo Box",
   "tooltip.more_easier_tacz.spatial_maid_ammo": "Unlimited reserve ammo for Touhou Little Maid gun users.",
-  "tooltip.more_easier_tacz.spatial_ammo_box.infinite": "Infinite ammunition for one selected ammo type.",
-  "tooltip.more_easier_tacz.spatial_ammo_box.bind": "Right-click an ammo stack in your inventory to bind its type. The sample ammo is not consumed.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.infinite": "Infinite reserve ammo for every registered caliber.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.bind": "Right-click different ammo stacks to add their calibers. Sample ammo is not consumed.",
   "tooltip.more_easier_tacz.netherite_ammo_box.capacity": "Unbounded storage upgrade (integer limit: 2,147,483,647).",
   "tooltip.more_easier_tacz.ammo_box.unbound": "Ammo type: not selected",
   "tooltip.more_easier_tacz.ammo_box.type": "Ammo type: %s",
   "tooltip.more_easier_tacz.ammo_box.stored": "Stored rounds: %s",
   "tooltip.more_easier_tacz.ammo_box.deposit_remove": "Right-click ammo to store; right-click an empty slot to take ammo.",
   "tooltip.more_easier_tacz.netherite_ammo_box.one_type": "Stores one ammo type at a time.",
-  "tooltip.more_easier_tacz.spatial_maid_ammo.requirement": "Place this item anywhere in a maid's available inventory. Maid use only."
+  "tooltip.more_easier_tacz.spatial_maid_ammo.requirement": "Place this item anywhere in a maid's available inventory. Maid use only.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.types": "Registered ammo types: %s",
+  "tooltip.more_easier_tacz.spatial_ammo_box.more": "...and %s more",
+  "message.more_easier_tacz.spatial_ammo_box.added": "Spatial Ammo Box registered: %s",
+  "message.more_easier_tacz.spatial_ammo_box.already_added": "Spatial Ammo Box already contains: %s"
 }

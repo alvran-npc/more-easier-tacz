@@ -41,13 +41,17 @@
   "item.more_easier_tacz.spatial_ammo_box": "Spatial Ammo Box",
   "item.more_easier_tacz.netherite_ammo_box": "Netherite Ammo Box",
   "tooltip.more_easier_tacz.spatial_maid_ammo": "Amunisi cadangan tanpa batas khusus maid pengguna senjata TACZ.",
-  "tooltip.more_easier_tacz.spatial_ammo_box.infinite": "Amunisi tanpa batas untuk satu jenis peluru yang dipilih.",
-  "tooltip.more_easier_tacz.spatial_ammo_box.bind": "Klik kanan pada tumpukan peluru di inventory untuk memilih jenisnya. Peluru contoh tidak dikonsumsi.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.infinite": "Peluru cadangan tanpa batas untuk setiap jenis peluru yang terdaftar.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.bind": "Klik kanan berbagai tumpukan peluru untuk menambahkan jenisnya. Peluru contoh tidak dikonsumsi.",
   "tooltip.more_easier_tacz.netherite_ammo_box.capacity": "Penyimpanan tanpa batas praktis (batas integer: 2.147.483.647).",
   "tooltip.more_easier_tacz.ammo_box.unbound": "Jenis peluru: belum dipilih",
   "tooltip.more_easier_tacz.ammo_box.type": "Jenis peluru: %s",
   "tooltip.more_easier_tacz.ammo_box.stored": "Peluru tersimpan: %s",
   "tooltip.more_easier_tacz.ammo_box.deposit_remove": "Klik kanan peluru untuk menyimpan; klik kanan slot kosong untuk mengambil peluru.",
   "tooltip.more_easier_tacz.netherite_ammo_box.one_type": "Menyimpan satu jenis peluru dalam satu waktu.",
-  "tooltip.more_easier_tacz.spatial_maid_ammo.requirement": "Letakkan item ini di inventory yang dapat diakses maid. Khusus maid."
+  "tooltip.more_easier_tacz.spatial_maid_ammo.requirement": "Letakkan item ini di inventory yang dapat diakses maid. Khusus maid.",
+  "tooltip.more_easier_tacz.spatial_ammo_box.types": "Jenis peluru terdaftar: %s",
+  "tooltip.more_easier_tacz.spatial_ammo_box.more": "...dan %s jenis lainnya",
+  "message.more_easier_tacz.spatial_ammo_box.added": "Spatial Ammo Box menambahkan: %s",
+  "message.more_easier_tacz.spatial_ammo_box.already_added": "Spatial Ammo Box sudah memiliki: %s"
 }

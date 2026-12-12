@@ -1,4 +1,4 @@
-# Project File Tree — Version 0.0.3
+# Project File Tree — Version 0.0.4
 
 ```text
 More-Easier-TACZ/
@@ -13,8 +13,8 @@ More-Easier-TACZ/
 ├── forge/README.md
 ├── forge/UNSUPPORTED.md
 ├── forge/build.gradle
-├── gradle.properties
 ├── gradle/wrapper/gradle-wrapper.properties
+├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
 ├── neoforge/build.gradle

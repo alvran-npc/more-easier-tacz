@@ -46,6 +46,6 @@ public final class MoreEasierTacz {
             }
         }
 
-        LOGGER.info("More Easier TACZ 0.0.3 initialized for NeoForge 1.21.1.");
+        LOGGER.info("More Easier TACZ 0.0.4 initialized for NeoForge 1.21.1.");
     }
 }

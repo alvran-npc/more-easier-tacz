@@ -21,7 +21,7 @@ public final class ModItems {
     public static final Supplier<Item> SPATIAL_MAID_AMMO = ITEMS.register("spatial_maid_ammo",
             SpatialMaidAmmoItem::new);
 
-    /** TACZ IAmmoBox: bound to one ammo type, infinite reserve count. */
+    /** TACZ IAmmoBox: stores multiple registered ammo IDs with infinite reserve counts. */
     public static final Supplier<Item> SPATIAL_AMMO_BOX = ITEMS.register("spatial_ammo_box",
             SpatialAmmoBoxItem::new);
 
