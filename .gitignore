@@ -1,7 +1,0 @@
-.gradle/
-.idea/
-.vscode/
-run/
-**/build/
-config/
-*.iml
