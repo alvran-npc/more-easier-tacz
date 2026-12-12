@@ -78,7 +78,11 @@ More-Easier-TACZ/
 │   │           │           │   ├── workbench_surface.png
 │   │           │           │   └── workbench_wood.png
 │   │           │           └── entity/
-│   │           │               └── villager/
+│   │           │               ├── villager/
+│   │           │               │   └── profession/
+│   │           │               │       ├── armory_dealer.png
+│   │           │               │       └── armory_dealer.png.mcmeta
+│   │           │               └── zombie_villager/
 │   │           │                   └── profession/
 │   │           │                       ├── armory_dealer.png
 │   │           │                       └── armory_dealer.png.mcmeta

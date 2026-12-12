@@ -220,3 +220,10 @@ Minecraft 1.21.1 makes `HorizontalDirectionalBlock#codec()` abstract. Every cust
 
 For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` on the mod event bus. Do not call `MenuScreens.register(...)` from `FMLClientSetupEvent`. The source in this project uses `ClientModEvents.registerScreens(RegisterMenuScreensEvent)` for this purpose.
 
+
+## 0.0.1 visual update notes
+
+- Villager and zombie-villager profession overlays are 64x64 transparent villager-UV textures. Their `png.mcmeta` files use the 1.21.1 `villager.hat` metadata (not animation metadata), and the head UV stays transparent so the biome hat is not painted over.
+- The Armory GunTech Table model now has a connected lower steel skid between the four feet to close the open ground gaps visible below the workbench.
+- The shop screen uses a TACZ-inspired three-panel layout: item preview, selectable scrollable catalog, and item details / purchase panel. Selecting a row previews it; the Buy button submits the selected menu entry to the server for the existing server-side validation.
+- The registered profession language key is `entity.minecraft.villager.armory_dealer` for Minecraft 1.21.1.

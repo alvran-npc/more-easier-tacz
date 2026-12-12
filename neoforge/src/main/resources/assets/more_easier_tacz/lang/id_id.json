@@ -11,5 +11,17 @@
   "message.more_easier_tacz.not_enough_currency": "Mata uangmu tidak cukup.",
   "message.more_easier_tacz.item_unavailable": "Item TACZ tersebut sudah tidak tersedia.",
   "message.more_easier_tacz.purchase_success": "Pembelian berhasil!",
-  "entity.minecraft.villager.more_easier_tacz.armory_dealer": "Pedagang Senjata"
+  "entity.minecraft.villager.armory_dealer": "Pedagang Senjata",
+  "screen.more_easier_tacz.preview": "PRATINJAU",
+  "screen.more_easier_tacz.catalog": "KATALOG",
+  "screen.more_easier_tacz.details": "DETAIL ITEM",
+  "screen.more_easier_tacz.empty": "Tidak ada item tersedia",
+  "screen.more_easier_tacz.select_hint": "Pilih item dari katalog",
+  "screen.more_easier_tacz.preview_hint": "Item katalog terpilih",
+  "screen.more_easier_tacz.weapon_entry": "Senjata api TACZ",
+  "screen.more_easier_tacz.ammo_entry": "Amunisi TACZ",
+  "screen.more_easier_tacz.quantity": "Jumlah: %1$s",
+  "screen.more_easier_tacz.cost": "Harga pembelian:",
+  "screen.more_easier_tacz.diamonds": "Diamond",
+  "screen.more_easier_tacz.emeralds": "Emerald"
 }

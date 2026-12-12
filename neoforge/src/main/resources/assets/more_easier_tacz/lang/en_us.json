@@ -11,5 +11,17 @@
   "message.more_easier_tacz.not_enough_currency": "You do not have enough currency.",
   "message.more_easier_tacz.item_unavailable": "That TACZ item is no longer available.",
   "message.more_easier_tacz.purchase_success": "Purchase complete!",
-  "entity.minecraft.villager.more_easier_tacz.armory_dealer": "Armory Dealer"
+  "entity.minecraft.villager.armory_dealer": "Armory Dealer",
+  "screen.more_easier_tacz.preview": "PREVIEW",
+  "screen.more_easier_tacz.catalog": "CATALOG",
+  "screen.more_easier_tacz.details": "ITEM DETAILS",
+  "screen.more_easier_tacz.empty": "No entries available",
+  "screen.more_easier_tacz.select_hint": "Select an item from the catalog",
+  "screen.more_easier_tacz.preview_hint": "Selected catalog item",
+  "screen.more_easier_tacz.weapon_entry": "TACZ firearm",
+  "screen.more_easier_tacz.ammo_entry": "TACZ ammunition",
+  "screen.more_easier_tacz.quantity": "Quantity: %1$s",
+  "screen.more_easier_tacz.cost": "Purchase price:",
+  "screen.more_easier_tacz.diamonds": "Diamonds",
+  "screen.more_easier_tacz.emeralds": "Emeralds"
 }
