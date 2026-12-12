@@ -31,6 +31,26 @@ Optional:
 
 TACZ is declared as a required dependency in `neoforge.mods.toml`. Touhou Little Maid is declared optional. All source references to `EntityMaid` are isolated under `compat/touhou`; the main mod loads that class reflectively only after checking `ModList`.
 
+
+## Armory table recipe and villager workstation
+
+The Armory GunTech Table uses this shaped recipe (top to bottom):
+
+```text
+AAA
+%B%
+###
+```
+
+- `A` = Obsidian
+- `%` = Emerald Block
+- `B` = Netherite Ingot
+- `#` = Diamond Block
+
+The table is a directional, multi-cuboid 3D workbench model. Its instrument board stays behind the work surface and the open drawer side faces the player when placed.
+
+The Armory Dealer POI lists every state of the directional table block. Crucially, `data/minecraft/tags/point_of_interest_type/acquirable_job_site.json` adds `more_easier_tacz:armory_dealer` to the vanilla tag that unemployed villagers search. Without this tag, villagers can ignore the workstation even when the POI and profession registry entries exist. For testing, use an adult unemployed villager (not a Nitwit), place the table within its pathfinding reach, test during daytime/work hours, and allow a short time for its brain to claim the workstation. A villager that has already traded or has a locked profession will not switch to Armory Dealer. If another villager has already claimed the table, a second villager cannot claim it.
+
 ## Build
 
 Install a 64-bit JDK 21 and ensure `java -version` reports 21. Then run from the project root:
@@ -107,7 +127,7 @@ Restart the game/server after editing the JSON file.
 
 ### Armory Dealer
 
-- A dedicated POI and profession use all states of the Armory GunTech Table.
+- A dedicated POI and profession use all states of the Armory GunTech Table. Its POI ID is included in `minecraft:acquirable_job_site`, allowing unemployed villagers to discover it.
 - Work sound uses the vanilla weaponsmith sound; a profession texture placeholder is supplied.
 - Villager trade listings are registered for levels 1–5. The actual TACZ catalog is selected lazily when an offer is generated, so packs loaded during server resource/data initialization can be included.
 - Guns are paid with diamonds and ammo with emeralds. Higher levels allow more expensive guns.

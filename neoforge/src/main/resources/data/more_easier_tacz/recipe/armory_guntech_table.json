@@ -1,10 +1,26 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": ["IGI", "ICI", "IGI"],
+  "pattern": [
+    "AAA",
+    "%B%",
+    "###"
+  ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "G": { "item": "minecraft:gunpowder" },
-    "C": { "item": "minecraft:crafting_table" }
+    "A": {
+      "item": "minecraft:obsidian"
+    },
+    "%": {
+      "item": "minecraft:emerald_block"
+    },
+    "B": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "#": {
+      "item": "minecraft:diamond_block"
+    }
   },
-  "result": { "id": "more_easier_tacz:armory_guntech_table", "count": 1 }
+  "result": {
+    "id": "more_easier_tacz:armory_guntech_table",
+    "count": 1
+  }
 }
