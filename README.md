@@ -189,3 +189,10 @@ repositories {
 ```
 
 The dependency coordinates correspond to the CurseForge file IDs linked in the project: TACZ `10115790` and Touhou Little Maid `9881767`. After pulling this change, rerun the GitHub Actions workflow.
+
+## Troubleshooting GitHub Actions
+
+### `MenuScreens.register(...) has private access`
+
+For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` on the mod event bus. Do not call `MenuScreens.register(...)` from `FMLClientSetupEvent`. The source in this project uses `ClientModEvents.registerScreens(RegisterMenuScreensEvent)` for this purpose.
+
