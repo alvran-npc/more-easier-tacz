@@ -1,4 +1,4 @@
-# Updated Project File Tree
+# Updated Project File Tree — Version 0.0.2
 
 ```text
 More-Easier-TACZ/
@@ -67,6 +67,8 @@ More-Easier-TACZ/
 │   │           │       │   └── item/
 │   │           │       │       └── armory_guntech_table.json
 │   │           │       └── textures/
+│   │           │           ├── gui/
+│   │           │           │   └── armory_shop.png
 │   │           │           ├── block/
 │   │           │           │   ├── armory_guntech_table.png
 │   │           │           │   ├── workbench_brass.png

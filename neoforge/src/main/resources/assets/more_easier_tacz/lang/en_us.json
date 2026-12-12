@@ -23,5 +23,18 @@
   "screen.more_easier_tacz.quantity": "Quantity: %1$s",
   "screen.more_easier_tacz.cost": "Purchase price:",
   "screen.more_easier_tacz.diamonds": "Diamonds",
-  "screen.more_easier_tacz.emeralds": "Emeralds"
+  "screen.more_easier_tacz.emeralds": "Emeralds",
+  "entity.minecraft.villager.more_easier_tacz.armory_dealer": "Armory Dealer",
+  "screen.more_easier_tacz.category.all": "All",
+  "screen.more_easier_tacz.category.ar": "AR",
+  "screen.more_easier_tacz.category.shotgun": "Shotgun",
+  "screen.more_easier_tacz.category.lmg": "LMG",
+  "screen.more_easier_tacz.category.smg": "SMG",
+  "screen.more_easier_tacz.category.sniper": "Sniper",
+  "screen.more_easier_tacz.category.pistol": "Pistol",
+  "screen.more_easier_tacz.category.launcher": "Launcher",
+  "screen.more_easier_tacz.category.other": "Other",
+  "screen.more_easier_tacz.ammo_all_in_one": "All ammunition",
+  "screen.more_easier_tacz.status_guns": "FIREARMS CATALOGUE",
+  "screen.more_easier_tacz.status_ammo": "AMMUNITION CATALOGUE"
 }

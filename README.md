@@ -1,6 +1,16 @@
 # More Easier TACZ
 
-**Version:** 0.0.1  
+## Version 0.0.2 changes
+
+- Fixed the Armory Dealer profession translation by providing both the 1.21.1 path-only key and the namespaced fallback key in English and Indonesian.
+- Reworked the villager profession overlay into a multi-tone teal/slate work coat with pixel-level woven grain, vertical fabric folds, layered highlights/shadows, leather reinforcement, brass fasteners, seam highlights and matching aged zombie-villager artwork.
+- Rebuilt the shop screen as a layered metal console with recessed panels, beveled controls, hover illumination and the vanilla UI button click sound.
+- Added dynamic gun filters for All, AR, Shotgun, LMG, SMG, Sniper, Pistol, Launcher and Other. Categories appear when the TACZ catalog contains matching guns. Ammo remains one combined list.
+- Increased the mod version to 0.0.2.
+
+
+
+**Version:** 0.0.2  
 **Minecraft:** 1.21.1  
 **Java:** 21  
 **Supported loader:** NeoForge 21.1.x  
@@ -70,7 +80,7 @@ The launcher bootstraps Gradle 9.2.1 from the official Gradle distribution servi
 Expected NeoForge artifact:
 
 ```text
-neoforge/build/libs/more_easier_tacz-neoforge-0.0.1.jar
+neoforge/build/libs/more_easier_tacz-neoforge-0.0.2.jar
 ```
 
 The `forge` module is documentation-only and does not create a Forge jar, for the compatibility reason above. `./gradlew build` builds the common library and supported NeoForge artifact. The `common` module output is bundled into the NeoForge jar, so you install only one mod jar.
@@ -80,7 +90,7 @@ The `forge` module is documentation-only and does not create a Forge jar, for th
 1. Install Minecraft 1.21.1 with NeoForge 21.1.x.
 2. Put the 1.21.1 NeoForge TACZ jar in the instance `mods` folder.
 3. Optionally put Touhou Little Maid 1.21.1 NeoForge in `mods`.
-4. Put `more_easier_tacz-neoforge-0.0.1.jar` in `mods`.
+4. Put `more_easier_tacz-neoforge-0.0.2.jar` in `mods`.
 5. Launch once. The mod creates `config/more_easier_tacz.json` with defaults.
 
 Both client and dedicated server need matching mod versions. TACZ gun packs remain managed by TACZ; this mod enumerates the runtime CommonGunIndex and CommonAmmoIndex sets so registered packs appear without editing this mod.
@@ -178,17 +188,17 @@ Project ini sudah menyertakan workflow `.github/workflows/build.yml`. Setelah pr
 2. Pilih workflow **Build More Easier TACZ**.
 3. Klik **Run workflow** → **Run workflow**. Kamu juga bisa memicu build dengan push ke branch `main`.
 4. Tunggu sampai workflow selesai dengan status hijau.
-5. Buka hasil run tersebut, gulir ke bagian **Artifacts**, lalu unduh `more-easier-tacz-neoforge-0.0.1`.
+5. Buka hasil run tersebut, gulir ke bagian **Artifacts**, lalu unduh `more-easier-tacz-neoforge-0.0.2`.
 6. Ekstrak ZIP artifact; file `.jar` ada di dalamnya. Pasang JAR itu ke folder `mods` pada instance NeoForge 1.21.1 bersama dependency TACZ.
 
-Untuk membuat GitHub Release sekaligus melampirkan JAR, buat dan push tag `v0.0.1`:
+Untuk membuat GitHub Release sekaligus melampirkan JAR, buat dan push tag `v0.0.2`:
 
 ```bash
-git tag v0.0.1
-git push origin v0.0.1
+git tag v0.0.2
+git push origin v0.0.2
 ```
 
-Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.1.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
+Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.2.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
 
 **Catatan:** GitHub Actions hanya menjalankan build; ia tidak memperbaiki error kompilasi secara otomatis. Jika build gagal, buka run yang gagal → langkah **Build NeoForge mod** → salin bagian error Gradle untuk diperiksa. Forge 1.21.1 tetap tidak menghasilkan JAR karena TACZ 1.21.1 yang menjadi dependency wajib tidak menyediakan build Forge.
 
@@ -221,9 +231,10 @@ Minecraft 1.21.1 makes `HorizontalDirectionalBlock#codec()` abstract. Every cust
 For NeoForge 1.21.1, register container screens with `RegisterMenuScreensEvent` on the mod event bus. Do not call `MenuScreens.register(...)` from `FMLClientSetupEvent`. The source in this project uses `ClientModEvents.registerScreens(RegisterMenuScreensEvent)` for this purpose.
 
 
-## 0.0.1 visual update notes
+## 0.0.2 visual update notes
 
-- Villager and zombie-villager profession overlays are 64x64 transparent villager-UV textures. Their `png.mcmeta` files use the 1.21.1 `villager.hat` metadata (not animation metadata), and the head UV stays transparent so the biome hat is not painted over.
-- The Armory GunTech Table model now has a connected lower steel skid between the four feet to close the open ground gaps visible below the workbench.
-- The shop screen uses a TACZ-inspired three-panel layout: item preview, selectable scrollable catalog, and item details / purchase panel. Selecting a row previews it; the Buy button submits the selected menu entry to the server for the existing server-side validation.
-- The registered profession language key is `entity.minecraft.villager.armory_dealer` for Minecraft 1.21.1.
+- The Armory Dealer name is supplied under both `entity.minecraft.villager.armory_dealer` (the 1.21.1 path-only key) and `entity.minecraft.villager.more_easier_tacz.armory_dealer` as a namespaced fallback, in English and Indonesian.
+- Villager and zombie-villager profession overlays use 64x64 transparent villager-UV textures. The new outfit has a shaded teal/slate cloth coat, darker side folds, visible seams, leather reinforcement, a pocket and brass fasteners. Head UVs remain transparent so the biome villager head/hat is not painted over.
+- The Armory GunTech Table model retains the connected lower steel skid between the four feet to close the open ground gaps visible below the workbench.
+- The shop screen is a layered metal console with a three-panel preview/catalogue/details layout, recessed glass-like item preview, beveled controls, corner rivets, selected-row illumination, mouse-hover highlights and the vanilla `UI_BUTTON_CLICK` sound for UI interactions.
+- Guns can be filtered by dynamically populated categories: All, AR, Shotgun, LMG, SMG, Sniper, Pistol, Launcher and Other. Empty categories are hidden. Ammo remains in one combined list without subcategories.

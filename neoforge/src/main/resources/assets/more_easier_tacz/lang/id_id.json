@@ -23,5 +23,18 @@
   "screen.more_easier_tacz.quantity": "Jumlah: %1$s",
   "screen.more_easier_tacz.cost": "Harga pembelian:",
   "screen.more_easier_tacz.diamonds": "Diamond",
-  "screen.more_easier_tacz.emeralds": "Emerald"
+  "screen.more_easier_tacz.emeralds": "Emerald",
+  "entity.minecraft.villager.more_easier_tacz.armory_dealer": "Pedagang Senjata",
+  "screen.more_easier_tacz.category.all": "Semua",
+  "screen.more_easier_tacz.category.ar": "AR",
+  "screen.more_easier_tacz.category.shotgun": "Shotgun",
+  "screen.more_easier_tacz.category.lmg": "LMG",
+  "screen.more_easier_tacz.category.smg": "SMG",
+  "screen.more_easier_tacz.category.sniper": "Sniper",
+  "screen.more_easier_tacz.category.pistol": "Pistol",
+  "screen.more_easier_tacz.category.launcher": "Pelontar",
+  "screen.more_easier_tacz.category.other": "Lainnya",
+  "screen.more_easier_tacz.ammo_all_in_one": "Semua jenis amunisi",
+  "screen.more_easier_tacz.status_guns": "KATALOG SENJATA API",
+  "screen.more_easier_tacz.status_ammo": "KATALOG AMUNISI"
 }

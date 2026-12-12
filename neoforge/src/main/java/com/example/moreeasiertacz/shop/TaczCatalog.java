@@ -30,7 +30,7 @@ public final class TaczCatalog {
             if (createGunStack(id, index, registries).isEmpty()) continue;
             int base = PriceRules.gunBasePrice(index.getType(), ShopConfig.unknownGunPrice());
             int price = PriceRules.price(id.toString(), base, multiplier, ShopConfig.get().gunPriceOverrides);
-            entries.add(new ShopEntry(id, ShopEntry.Type.GUN, index.getType(), price, 1));
+            entries.add(new ShopEntry(id, ShopEntry.Type.GUN, classifyGunCategory(index.getType()), price, 1));
         }
 
         for (Map.Entry<ResourceLocation, CommonAmmoIndex> pair : TimelessAPI.getAllCommonAmmoIndex()) {
@@ -95,6 +95,24 @@ public final class TaczCatalog {
             if (entry.type() == ShopEntry.Type.AMMO || entry.price() <= maxPrice) filtered.add(entry);
         }
         return filtered;
+    }
+
+    /** Maps TACZ pack type names to stable player-facing catalogue filters. */
+    private static String classifyGunCategory(String rawType) {
+        String type = rawType == null ? "" : rawType.toLowerCase(java.util.Locale.ROOT)
+                .replaceAll("[^a-z0-9]", "");
+        if (type.contains("shotgun")) return "shotgun";
+        if (type.contains("sniper") || type.contains("marksman") || type.equals("dmr")) return "sniper";
+        if (type.contains("lightmachinegun") || type.equals("lmg") || type.equals("mg")
+                || type.contains("machinegun")) return "lmg";
+        if (type.contains("submachine") || type.equals("smg") || type.contains("subgun")
+                || type.contains("machinepistol")) return "smg";
+        if (type.contains("pistol") || type.contains("handgun") || type.contains("revolver")) return "pistol";
+        if (type.contains("launcher") || type.contains("rocket") || type.equals("rpg")
+                || type.contains("grenadelauncher")) return "launcher";
+        if (type.contains("rifle") || type.contains("assault") || type.contains("carbine")
+                || type.equals("ar")) return "ar";
+        return "other";
     }
 
     private static ItemStack createGunStack(ResourceLocation id, CommonGunIndex index, HolderLookup.Provider registries) {
