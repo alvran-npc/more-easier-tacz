@@ -1,0 +1,16 @@
+plugins {
+    id 'base'
+}
+
+tasks.register('unsupported') {
+    group = 'build'
+    description = 'Explains why a Forge 1.21.1 artifact is not produced.'
+    doLast {
+        println 'Forge 1.21.1 build intentionally disabled.'
+        println 'The required TACZ 1.21.1 release is NeoForge-only; no compatible Forge artifact exists.'
+    }
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('unsupported')
+}

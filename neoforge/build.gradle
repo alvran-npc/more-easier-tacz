@@ -1,0 +1,85 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+        }
+    }
+
+    mods {
+        more_easier_tacz {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// NeoForge's ModDev plugin adds project-level repositories. Keep CurseMaven
+// here (rather than only in settings.gradle) so PREFER_PROJECT cannot hide it.
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url = uri('https://www.cursemaven.com')
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+
+dependencies {
+    implementation project(':common')
+
+    // TACZ is a mandatory runtime dependency. Curse Maven coordinates are copied from
+    // the publisher's 1.21.1 NeoForge file page (file ID 10115790).
+    compileOnly 'curse.maven:timeless-and-classics-zero-1028108:10115790'
+    runtimeOnly 'curse.maven:timeless-and-classics-zero-1028108:10115790'
+
+    // Compile-only so our isolated compat source can link to EntityMaid. The mod is
+    // optional at runtime and is NOT bundled into this mod's output jar.
+    compileOnly 'curse.maven:touhou-little-maid-355044:9881767'
+    runtimeOnly 'curse.maven:touhou-little-maid-355044:9881767'
+}
+
+jar {
+    // Bundle common module classes; a player installs one mod jar, not a separate common jar.
+    from project(':common').sourceSets.main.output
+    archiveBaseName = 'more_easier_tacz-neoforge'
+    manifest {
+        attributes([
+            'Specification-Title': 'More Easier TACZ',
+            'Specification-Vendor': 'More Easier TACZ Team',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+}
+
+processResources {
+    inputs.properties([
+        mod_id: project.mod_id,
+        mod_name: project.mod_name,
+        mod_version: project.mod_version,
+        mod_license: project.mod_license,
+        mod_author: project.mod_author,
+        mod_description: project.mod_description
+    ])
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand project.properties
+    }
+}

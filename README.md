@@ -171,3 +171,21 @@ git push origin v0.0.1
 Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.1.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
 
 **Catatan:** GitHub Actions hanya menjalankan build; ia tidak memperbaiki error kompilasi secara otomatis. Jika build gagal, buka run yang gagal → langkah **Build NeoForge mod** → salin bagian error Gradle untuk diperiksa. Forge 1.21.1 tetap tidak menghasilkan JAR karena TACZ 1.21.1 yang menjadi dependency wajib tidak menyediakan build Forge.
+
+## Troubleshooting GitHub Actions: CurseMaven dependency not found
+
+If Gradle reports that it cannot find `curse.maven:timeless-and-classics-zero-1028108:10115790` or `curse.maven:touhou-little-maid-355044:9881767`, check that the `neoforge` project declares the CurseMaven repository directly in `neoforge/build.gradle`. The NeoForge ModDev plugin can add project-level repositories, which may cause repositories declared only in `settings.gradle` to be ignored when `RepositoriesMode.PREFER_PROJECT` is used. The project now declares:
+
+```gradle
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url = uri('https://www.cursemaven.com')
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+```
+
+The dependency coordinates correspond to the CurseForge file IDs linked in the project: TACZ `10115790` and Touhou Little Maid `9881767`. After pulling this change, rerun the GitHub Actions workflow.
