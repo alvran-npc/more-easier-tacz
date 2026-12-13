@@ -33,7 +33,7 @@ jobs:
       - name: Upload NeoForge JAR as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: more-easier-tacz-neoforge-0.0.4
+          name: more-easier-tacz-neoforge-0.0.5-BETA
           path: |
             neoforge/build/libs/*.jar
             !neoforge/build/libs/*-sources.jar
@@ -45,5 +45,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: neoforge/build/libs/more_easier_tacz-neoforge-0.0.4.jar
+          files: neoforge/build/libs/more_easier_tacz-neoforge-0.0.5-BETA.jar
           fail_on_unmatched_files: true

@@ -150,26 +150,28 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
         int current = entries.isEmpty() ? 0 : Math.min(entries.size(), scrollOffset + 1);
         g.fill(x + 13, y + 204, x + 18, y + 209,
                 selectedEntry() == null ? 0xFF9B6A5F : 0xFF51D5BE);
-        g.drawString(font, Component.translatable("screen.more_easier_tacz.scroll", current, entries.size()),
-                x + 24, y + 203, 0xFFE0E8E4, false);
-        g.drawString(font, selectedTab == ShopEntry.Type.GUN
+        drawClipped(g, Component.translatable("screen.more_easier_tacz.scroll", current, entries.size()),
+                x + 24, y + 203, 204, 0xFFE0E8E4);
+        drawClipped(g, selectedTab == ShopEntry.Type.GUN
                         ? Component.translatable("screen.more_easier_tacz.status_guns")
                         : Component.translatable("screen.more_easier_tacz.status_ammo"),
-                x + 239, y + 203, 0xFF8FCFC3, false);
+                x + 239, y + 203, 162, 0xFF8FCFC3);
     }
 
     private void drawHeaderCurrency(GuiGraphics g, int x, int y) {
-        g.drawString(font, Component.translatable("menu.more_easier_tacz.armory_shop"),
-                x + 13, y + 9, 0xFFF1F5F1, false);
+        drawClipped(g, Component.translatable("menu.more_easier_tacz.armory_shop"),
+                x + 13, y + 9, 244, 0xFFF1F5F1);
         g.renderItem(new ItemStack(Items.EMERALD), x + 270, y + 7);
-        g.drawString(font, Integer.toString(menu.emeraldCount()), x + 290, y + 10, 0xFFBDF2C8, false);
+        drawClipped(g, Component.literal(Integer.toString(menu.emeraldCount())),
+                x + 290, y + 10, 40, 0xFFBDF2C8);
         g.renderItem(new ItemStack(Items.DIAMOND), x + 337, y + 7);
-        g.drawString(font, Integer.toString(menu.diamondCount()), x + 357, y + 10, 0xFFC4EBF6, false);
+        drawClipped(g, Component.literal(Integer.toString(menu.diamondCount())),
+                x + 357, y + 10, 43, 0xFFC4EBF6);
     }
 
     private void drawPreviewPane(GuiGraphics g, int x, int y, int mx, int my) {
         drawPanelTitle(g, x + PREVIEW_X, y + PREVIEW_Y,
-                Component.translatable("screen.more_easier_tacz.preview"));
+                Component.translatable("screen.more_easier_tacz.preview"), PREVIEW_W);
 
         // Subtle targeting reticle on the inset preview glass.
         g.fill(x + 54, y + 67, x + 55, y + 132, 0x183FE0D0);
@@ -186,9 +188,9 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
         }
 
         String name = selected == null || stack.isEmpty() ? "—" : stack.getHoverName().getString();
-        g.drawString(font, font.plainSubstrByWidth(name, 82), x + 14, y + 147, 0xFFE9F0EA, false);
-        g.drawString(font, Component.translatable("screen.more_easier_tacz.preview_hint"),
-                x + 14, y + 162, 0xFF93A8A7, false);
+        drawClipped(g, Component.literal(name), x + 14, y + 147, 82, 0xFFE9F0EA);
+        drawClipped(g, Component.translatable("screen.more_easier_tacz.preview_hint"),
+                x + 14, y + 162, 82, 0xFF93A8A7);
         if (inside(mx, my, PREVIEW_X + 6, PREVIEW_Y + 25, PREVIEW_W - 12, 84)) {
             g.fill(x + 13, y + 57, x + 96, y + 140, 0x083BE5D0);
         }
@@ -196,7 +198,7 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
 
     private void drawCataloguePane(GuiGraphics g, int x, int y, int mx, int my) {
         drawPanelTitle(g, x + LIST_X, y + LIST_Y,
-                Component.translatable("screen.more_easier_tacz.catalog"));
+                Component.translatable("screen.more_easier_tacz.catalog"), LIST_W);
 
         boolean gunsHovered = inside(mx, my, GUN_TAB_X, TAB_Y, TAB_W, TAB_H);
         boolean ammoHovered = inside(mx, my, AMMO_TAB_X, TAB_Y, TAB_W, TAB_H);
@@ -212,8 +214,8 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
         if (selectedTab == ShopEntry.Type.GUN) {
             drawCategoryStrip(g, x, y, mx, my);
         } else {
-            g.drawString(font, Component.translatable("screen.more_easier_tacz.ammo_all_in_one"),
-                    x + 117, y + CATEGORY_Y + 5, 0xFFA9DCD2, false);
+            drawClipped(g, Component.translatable("screen.more_easier_tacz.ammo_all_in_one"),
+                    x + 117, y + CATEGORY_Y + 5, 162, 0xFFA9DCD2);
         }
 
         List<ShopEntry> entries = filteredEntries();
@@ -236,11 +238,13 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
             if (!rowStack.isEmpty()) g.renderItem(rowStack, x + ROW_X + 5, y + rowY + 2);
             String name = rowStack.isEmpty() ? entry.id().getPath() : rowStack.getHoverName().getString();
             int nameColor = active || hovered ? 0xFFF3FFFA : 0xFFD1DCD8;
-            g.drawString(font, font.plainSubstrByWidth(name, 96),
-                    x + ROW_X + 25, y + rowY + 6, nameColor, false);
-
             String price = Integer.toString(entry.price());
-            g.drawString(font, price, x + ROW_X + ROW_W - 20 - font.width(price),
+            int nameX = x + ROW_X + 25;
+            int priceX = x + ROW_X + ROW_W - 20 - font.width(price);
+            int nameMaxWidth = Math.max(12, Math.min(96, priceX - nameX - 4));
+            drawClipped(g, Component.literal(name), nameX, y + rowY + 6, nameMaxWidth, nameColor);
+
+            g.drawString(font, price, priceX,
                     y + rowY + 6, selectedTab == ShopEntry.Type.GUN ? 0xFF9EDDF1 : 0xFFB7E8B9, false);
             g.renderItem(new ItemStack(selectedTab == ShopEntry.Type.GUN ? Items.DIAMOND : Items.EMERALD),
                     x + ROW_X + ROW_W - 16, y + rowY + 2);
@@ -294,14 +298,14 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
 
     private void drawDetailsPane(GuiGraphics g, int x, int y, int mx, int my) {
         drawPanelTitle(g, x + DETAILS_X, y + DETAILS_Y,
-                Component.translatable("screen.more_easier_tacz.details"));
+                Component.translatable("screen.more_easier_tacz.details"), DETAILS_W);
         ShopEntry selected = selectedEntry();
         ItemStack stack = preview(selected);
         boolean buyHovered = inside(mx, my, BUY_X, BUY_Y, BUY_W, BUY_H);
 
         if (selected == null || stack.isEmpty()) {
-            g.drawString(font, Component.translatable("screen.more_easier_tacz.empty"),
-                    x + DETAILS_X + 11, y + 72, 0xFFD3DFD9, false);
+            drawClipped(g, Component.translatable("screen.more_easier_tacz.empty"),
+                    x + DETAILS_X + 11, y + 72, DETAILS_W - 22, 0xFFD3DFD9);
             drawMetalButton(g, x + BUY_X, y + BUY_Y, BUY_W, BUY_H,
                     false, buyHovered, false);
             drawCentered(g, Component.translatable("screen.more_easier_tacz.buy"),
@@ -310,36 +314,39 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
         }
 
         String name = stack.getHoverName().getString();
-        g.drawString(font, font.plainSubstrByWidth(name, 86),
-                x + DETAILS_X + 11, y + 61, 0xFFF4F7F1, false);
-        g.drawString(font, selected.type() == ShopEntry.Type.GUN
+        drawClipped(g, Component.literal(name),
+                x + DETAILS_X + 11, y + 61, DETAILS_W - 22, 0xFFF4F7F1);
+        drawClipped(g, selected.type() == ShopEntry.Type.GUN
                         ? Component.translatable("screen.more_easier_tacz.weapon_entry")
                         : Component.translatable("screen.more_easier_tacz.ammo_entry"),
-                x + DETAILS_X + 11, y + 75, 0xFF91BDB6, false);
+                x + DETAILS_X + 11, y + 75, DETAILS_W - 22, 0xFF91BDB6);
         g.fill(x + DETAILS_X + 11, y + 88, x + DETAILS_X + DETAILS_W - 11, y + 89, 0xFF4F696E);
-        g.drawString(font, Component.translatable("screen.more_easier_tacz.cost"),
-                x + DETAILS_X + 11, y + 96, 0xFFB7C7C1, false);
+        drawClipped(g, Component.translatable("screen.more_easier_tacz.cost"),
+                x + DETAILS_X + 11, y + 96, DETAILS_W - 22, 0xFFB7C7C1);
 
         boolean gun = selected.type() == ShopEntry.Type.GUN;
         g.renderItem(new ItemStack(gun ? Items.DIAMOND : Items.EMERALD),
                 x + DETAILS_X + 11, y + 109);
-        g.drawString(font, Integer.toString(selected.price()), x + DETAILS_X + 31, y + 113,
-                gun ? 0xFFBEEBFA : 0xFFC5F0C6, false);
-        g.drawString(font, gun ? Component.translatable("screen.more_easier_tacz.diamonds")
+        drawClipped(g, Component.literal(Integer.toString(selected.price())),
+                x + DETAILS_X + 31, y + 113, DETAILS_W - 44,
+                gun ? 0xFFBEEBFA : 0xFFC5F0C6);
+        drawClipped(g, gun ? Component.translatable("screen.more_easier_tacz.diamonds")
                         : Component.translatable("screen.more_easier_tacz.emeralds"),
-                x + DETAILS_X + 11, y + 132, 0xFF9AAFA8, false);
-        g.drawString(font, Component.translatable("screen.more_easier_tacz.quantity", selected.outputCount()),
-                x + DETAILS_X + 11, y + 144, 0xFFB9C9C2, false);
+                x + DETAILS_X + 11, y + 132, DETAILS_W - 22, 0xFF9AAFA8);
+        drawClipped(g, Component.translatable("screen.more_easier_tacz.quantity", selected.outputCount()),
+                x + DETAILS_X + 11, y + 144, DETAILS_W - 22, 0xFFB9C9C2);
 
         drawMetalButton(g, x + BUY_X, y + BUY_Y, BUY_W, BUY_H, true, buyHovered, true);
         drawCentered(g, Component.translatable("screen.more_easier_tacz.buy"),
                 x + BUY_X, y + BUY_Y + 8, BUY_W, 0xFFF4FFFB);
     }
 
-    private void drawPanelTitle(GuiGraphics g, int x, int y, Component title) {
+    private void drawPanelTitle(GuiGraphics g, int x, int y, Component title, int panelWidth) {
         g.fill(x + 5, y + 8, x + 7, y + 18, 0xFF42CDB9);
         g.fill(x + 5, y + 8, x + 6, y + 10, 0xFFB9FFF0);
-        g.drawString(font, title, x + 11, y + 10, 0xFFF0F5EF, false);
+        // Keep the title inside its own panel; the three panels have different widths.
+        int maxWidth = Math.max(20, panelWidth - 18);
+        drawClipped(g, title, x + 11, y + 10, maxWidth, 0xFFF0F5EF);
     }
 
     private static void drawInset(GuiGraphics g, int x, int y, int width, int height, int face, int edge) {
@@ -381,8 +388,24 @@ public final class ArmoryShopScreen extends AbstractContainerScreen<ArmoryShopMe
         if (active) g.fill(x + 2, y + 4, x + 4, y + height - 2, 0xFFB0FFF0);
     }
 
+    private String fitText(String text, int maxWidth) {
+        if (maxWidth <= 0) return "";
+        if (font.width(text) <= maxWidth) return text;
+        String ellipsis = "…";
+        int contentWidth = Math.max(1, maxWidth - font.width(ellipsis));
+        return font.plainSubstrByWidth(text, contentWidth) + ellipsis;
+    }
+
     private void drawCentered(GuiGraphics g, Component text, int x, int y, int width, int color) {
-        g.drawString(font, text, x + (width - font.width(text)) / 2, y, color, false);
+        String fitted = fitText(text.getString(), Math.max(1, width - 4));
+        int textWidth = font.width(fitted);
+        g.drawString(font, fitted, x + Math.max(0, (width - textWidth) / 2), y, color, false);
+    }
+
+    /** Draw a label within its panel bounds so long translations never spill across borders. */
+    private void drawClipped(GuiGraphics g, Component text, int x, int y, int maxWidth, int color) {
+        if (maxWidth <= 0) return;
+        g.drawString(font, fitText(text.getString(), maxWidth), x, y, color, false);
     }
 
     @Override

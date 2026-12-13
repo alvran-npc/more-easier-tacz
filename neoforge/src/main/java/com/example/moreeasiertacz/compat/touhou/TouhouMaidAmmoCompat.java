@@ -8,6 +8,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Optional Touhou Little Maid integration. This class is loaded reflectively only
@@ -18,6 +22,10 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * maid actually has this item in her available inventory.
  */
 public final class TouhouMaidAmmoCompat {
+    private static final long MAID_RELOAD_DELAY_TICKS = 20L;
+    private static final Map<EntityMaid, ReloadState> EMPTY_MAGAZINE_SINCE = new WeakHashMap<>();
+
+    private record ReloadState(ResourceLocation gunId, long emptySinceTick) {}
     public static void register() {
         NeoForge.EVENT_BUS.addListener(TouhouMaidAmmoCompat::onMaidTick);
     }
@@ -25,21 +33,44 @@ public final class TouhouMaidAmmoCompat {
     public static void onMaidTick(EntityTickEvent.Post event) {
         Entity entity = event.getEntity();
         if (!(entity instanceof EntityMaid maid) || maid.level().isClientSide) return;
-        if (!hasSpatialMaidAmmo(maid)) return;
+        if (!hasSpatialMaidAmmo(maid)) {
+            EMPTY_MAGAZINE_SINCE.remove(maid);
+            return;
+        }
 
         ItemStack heldGun = maid.getMainHandItem();
         IGun gun = IGun.getIGunOrNull(heldGun);
-        if (gun == null) return;
+        if (gun == null) {
+            EMPTY_MAGAZINE_SINCE.remove(maid);
+            return;
+        }
 
         int currentMagazine = gun.getCurrentAmmoCount(heldGun);
-        // Do not keep the magazine topped up while it is firing. It must reach zero
-        // and pass through the ordinary TLM/TACZ empty-magazine/reload cooldown first.
-        if (currentMagazine > 0) return;
+        if (currentMagazine > 0) {
+            EMPTY_MAGAZINE_SINCE.remove(maid);
+            return;
+        }
 
-        TimelessAPI.getCommonGunIndex(gun.getGunId(heldGun)).ifPresent(index -> {
+        // Spatial Maid Ammo grants an unlimited reserve, not instant reloads.
+        // Wait exactly 20 server ticks (1 second) from the moment this gun is first
+        // observed empty, then refill its magazine. Other entities and players are
+        // never considered by this handler.
+        ResourceLocation gunId = gun.getGunId(heldGun);
+        long now = maid.level().getGameTime();
+        ReloadState state = EMPTY_MAGAZINE_SINCE.get(maid);
+        if (state == null || !state.gunId().equals(gunId)) {
+            EMPTY_MAGAZINE_SINCE.put(maid, new ReloadState(gunId, now));
+            return;
+        }
+        if (now - state.emptySinceTick() < MAID_RELOAD_DELAY_TICKS) {
+            return;
+        }
+
+        TimelessAPI.getCommonGunIndex(gunId).ifPresent(index -> {
             int capacity = Math.max(1, index.getGunData().getAmmoAmount());
             gun.setCurrentAmmoCount(heldGun, capacity);
         });
+        EMPTY_MAGAZINE_SINCE.remove(maid);
     }
 
     private static boolean hasSpatialMaidAmmo(EntityMaid maid) {

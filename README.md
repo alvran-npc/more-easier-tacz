@@ -1,5 +1,34 @@
 # More Easier TACZ
 
+## Version 0.0.5-BETA changes
+
+- Added a compact rotating ammo preview decorator to `Spatial Ammo Box` and `Netherite Ammo Box`. The overlay renders a small ammo item icon inside a recessed 10x10 badge at the top-left of the inventory slot, away from the stack-count text. `Spatial Ammo Box` cycles through each registered caliber once per second; `Netherite Ammo Box` displays its one stored caliber. This is client-side presentation only and does not modify ammo data.
+- Registered the item decorator through NeoForge `RegisterItemDecorationsEvent`, so the same small display is used anywhere the normal item-decoration pipeline is rendered, including compatible Curios item slots.
+- Added optional metadata dependencies for Curios API (`curios`, 9.6.1+) and `[TaCZ] Curios For Ammo Box` (`curios_for_ammo_box`, 1.2.1+). The addon slot accepts `Spatial Ammo Box` and `Netherite Ammo Box` through the `curios:ammo_box` item tag. No Curios API classes are linked from the mod, so both integrations remain optional and the ammo boxes continue working in normal inventory without Curios.
+- Reduced and standardized the inventory/held display transforms for `Spatial Ammo Box`, `Netherite Ammo Box`, and `Armory GunTech Table` so their custom cuboid models stay within the hand and inventory presentation area.
+- Tightened shop UI clipping. Panel headers now use their own panel widths; long labels are ellipsized, and each catalog item name is sized against the remaining space before its price and currency icon so translated or long TACZ item names do not spill across panel borders.
+- Added a 20-server-tick (1 second) empty-magazine cooldown to `Spatial Maid Ammo`. The maid waits after its magazine becomes empty before the infinite reserve refills it. It still only affects `EntityMaid` carrying the token and does not affect players or ordinary mobs.
+
+### Optional Curios installation
+
+For the 1.21.1 NeoForge compatibility path, install:
+
+- Curios API `9.6.1+1.21.1`.
+- `[TaCZ] Curios For Ammo Box` `1.2.1` for NeoForge 1.21.1.
+
+Both are optional. Without them, `Spatial Ammo Box` and `Netherite Ammo Box` continue to work through the normal TACZ inventory ammo-box search. With the addon installed, the two items are included in the Curios `ammo_box` item tag and can be equipped in its ammo-box slot. The implementation does not add a second Curios slot.
+
+### Version 0.0.5-BETA manual checks
+
+- [ ] Insert at least two different TACZ ammo items into a Spatial Ammo Box. Confirm the small preview icon changes to the next stored caliber about once per second.
+- [ ] Insert a different ammo type into a Netherite Ammo Box after emptying its previous contents. Confirm its one stored caliber is displayed.
+- [ ] Verify the preview badge remains inside the 16x16 inventory slot and does not cover the stack count at the bottom-right.
+- [ ] Check the Armory GunTech Table in inventory, hotbar, first-person hand, third-person hand, and as a dropped item.
+- [ ] Open the shop in English and Indonesian. Verify panel titles, long weapon names, item details, prices, and buttons remain inside their borders.
+- [ ] With Curios API and `[TaCZ] Curios For Ammo Box` installed, equip both Spatial and Netherite Ammo Boxes in the addon's ammo-box Curios slot and test reloading.
+- [ ] Remove both Curios mods and launch again. Verify the mod loads and both ammo boxes remain usable from normal inventory.
+- [ ] Give a maid `Spatial Maid Ammo` and a magazine-fed TACZ gun. Empty the magazine and verify there is approximately one second of delay before it refills. Verify players are unaffected.
+
 ## Version 0.0.4 changes
 
 - Reworked `Spatial Ammo Box` into a multi-caliber infinite ammo box. Right-click ammo stacks onto the box in the inventory to register multiple distinct TACZ ammo IDs. Each registered caliber becomes infinite for matching guns; calibers that have not been added are not supplied. Ammo samples are not consumed. The implementation uses TACZ's `IAmmoBox` contract and a private `SpatialAmmoTypes` list in `minecraft:custom_data`; it does not set TACZ's universal `AllTypeCreative` flag, because that flag would allow every caliber without insertion.
@@ -136,17 +165,17 @@ Project ini sudah menyertakan workflow `.github/workflows/build.yml`. Setelah pr
 2. Pilih workflow **Build More Easier TACZ**.
 3. Klik **Run workflow** → **Run workflow**. Kamu juga bisa memicu build dengan push ke branch `main`.
 4. Tunggu sampai workflow selesai dengan status hijau.
-5. Buka hasil run tersebut, gulir ke bagian **Artifacts**, lalu unduh `more-easier-tacz-neoforge-0.0.4`.
+5. Buka hasil run tersebut, gulir ke bagian **Artifacts**, lalu unduh `more-easier-tacz-neoforge-0.0.5-BETA`.
 6. Ekstrak ZIP artifact; file `.jar` ada di dalamnya. Pasang JAR itu ke folder `mods` pada instance NeoForge 1.21.1 bersama dependency TACZ.
 
-Untuk membuat GitHub Release sekaligus melampirkan JAR, buat dan push tag `v0.0.4`:
+Untuk membuat GitHub Release sekaligus melampirkan JAR, buat dan push tag `v0.0.5-BETA`:
 
 ```bash
-git tag v0.0.4
-git push origin v0.0.4
+git tag v0.0.5-BETA
+git push origin v0.0.5-BETA
 ```
 
-Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.4.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
+Workflow akan membangun project dan melampirkan `more_easier_tacz-neoforge-0.0.5-BETA.jar` ke GitHub Release untuk tag tersebut. Jika versi mod diubah, sesuaikan nama file pada langkah release di `.github/workflows/build.yml`.
 
 **Catatan:** GitHub Actions hanya menjalankan build; ia tidak memperbaiki error kompilasi secara otomatis. Jika build gagal, buka run yang gagal → langkah **Build NeoForge mod** → salin bagian error Gradle untuk diperiksa. Forge 1.21.1 tetap tidak menghasilkan JAR karena TACZ 1.21.1 yang menjadi dependency wajib tidak menyediakan build Forge.
 
@@ -204,3 +233,17 @@ The root `.gitignore` now ignores only the runtime `/config/` directory. It no l
 ## 0.0.4 compile fix
 
 - Corrected the Minecraft 1.21.1 `SlotAccess` import in `SpatialAmmoBoxItem` to `net.minecraft.world.entity.SlotAccess`. The `overrideOtherStackedOnMe` method signature remains unchanged.
+
+
+## 0.0.5-BETA implementation notes
+
+- `AmmoBoxItemDecorator` is registered for the Spatial and Netherite ammo-box items through `RegisterItemDecorationsEvent`. It creates the visual icon from the stored TACZ ammo ID and draws it in a small recessed badge at the top-left of the item slot. Spatial boxes cycle the stored ammo IDs on a 20-tick interval; Netherite boxes show their single stored ID. The display is not the ammo storage mechanism.
+- Curios compatibility is data-driven through `data/curios/tags/item/ammo_box.json`. It appends both custom box item IDs to the Curios ammo-box tag used by `[TaCZ] Curios For Ammo Box`. Both Curios mods are optional metadata dependencies; no Curios classes are imported by this mod. The expected Curios slot identifier is `ammo_box`, matching the addon's slot.
+- The shop's title clipping is panel-specific (`PREVIEW_W`, `LIST_W`, `DETAILS_W`), and row item-name width is computed from the remaining space before the price. Overflow is represented with an ellipsis.
+- `Spatial Maid Ammo` now waits 20 server ticks from the first server tick that observes an empty magazine for the held TACZ gun, then refills that magazine. The state is keyed by maid and gun ID and clears when the magazine is no longer empty or the token is removed.
+
+## 0.0.5-BETA dependencies
+
+- Required: NeoForge 21.1.x, Minecraft 1.21.1, TACZ 1.2.0+ (NeoForge).
+- Optional: Touhou Little Maid 1.5.0+, Curios API 9.6.1+, and `[TaCZ] Curios For Ammo Box` 1.2.1+.
+- For the Curios integration, install Curios API and the Curios For Ammo Box addon on both client and server. The addon itself depends on Curios API and TACZ. If neither Curios mod is installed, ordinary inventory ammo-box use remains available.

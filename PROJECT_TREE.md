@@ -1,78 +1,142 @@
-# Project File Tree — Version 0.0.4
+# Project File Tree — Version 0.0.5-BETA
 
 ```text
 More-Easier-TACZ/
-├── .github/workflows/build.yml
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── common/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/
+│   │               └── example/
+│   │                   └── moreeasiertacz/
+│   │                       └── common/
+│   │                           └── PriceRules.java
+│   └── build.gradle
+├── forge/
+│   ├── build.gradle
+│   ├── README.md
+│   └── UNSUPPORTED.md
+├── gradle/
+│   └── wrapper/
+│       └── gradle-wrapper.properties
+├── neoforge/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/
+│   │       │       └── example/
+│   │       │           └── moreeasiertacz/
+│   │       │               ├── block/
+│   │       │               │   └── ArmoryGunTechTableBlock.java
+│   │       │               ├── client/
+│   │       │               │   ├── AmmoBoxItemDecorator.java
+│   │       │               │   ├── ArmoryShopScreen.java
+│   │       │               │   └── ClientModEvents.java
+│   │       │               ├── compat/
+│   │       │               │   └── touhou/
+│   │       │               │       └── TouhouMaidAmmoCompat.java
+│   │       │               ├── config/
+│   │       │               │   └── ShopConfig.java
+│   │       │               ├── crafting/
+│   │       │               │   └── NetheriteAmmoBoxUpgradeHandler.java
+│   │       │               ├── item/
+│   │       │               │   ├── AbstractTaczAmmoBoxItem.java
+│   │       │               │   ├── NetheriteAmmoBoxItem.java
+│   │       │               │   ├── SpatialAmmoBoxItem.java
+│   │       │               │   └── SpatialMaidAmmoItem.java
+│   │       │               ├── registry/
+│   │       │               │   ├── ModBlocks.java
+│   │       │               │   ├── ModCreativeTabs.java
+│   │       │               │   ├── ModItems.java
+│   │       │               │   ├── ModMenus.java
+│   │       │               │   └── ModVillagers.java
+│   │       │               ├── shop/
+│   │       │               │   ├── ArmoryShopMenu.java
+│   │       │               │   ├── PurchaseService.java
+│   │       │               │   ├── ShopEntry.java
+│   │       │               │   └── TaczCatalog.java
+│   │       │               ├── villager/
+│   │       │               │   └── ArmoryTrades.java
+│   │       │               └── MoreEasierTacz.java
+│   │       └── resources/
+│   │           ├── assets/
+│   │           │   └── more_easier_tacz/
+│   │           │       ├── blockstates/
+│   │           │       │   └── armory_guntech_table.json
+│   │           │       ├── lang/
+│   │           │       │   ├── en_us.json
+│   │           │       │   └── id_id.json
+│   │           │       ├── models/
+│   │           │       │   ├── block/
+│   │           │       │   │   └── armory_guntech_table.json
+│   │           │       │   └── item/
+│   │           │       │       ├── armory_guntech_table.json
+│   │           │       │       ├── netherite_ammo_box.json
+│   │           │       │       ├── spatial_ammo_box.json
+│   │           │       │       └── spatial_maid_ammo.json
+│   │           │       └── textures/
+│   │           │           ├── block/
+│   │           │           │   ├── armory_guntech_table.png
+│   │           │           │   ├── workbench_brass.png
+│   │           │           │   ├── workbench_copper.png
+│   │           │           │   ├── workbench_glass.png
+│   │           │           │   ├── workbench_panel.png
+│   │           │           │   ├── workbench_red.png
+│   │           │           │   ├── workbench_steel.png
+│   │           │           │   ├── workbench_surface.png
+│   │           │           │   └── workbench_wood.png
+│   │           │           ├── entity/
+│   │           │           │   ├── villager/
+│   │           │           │   │   └── profession/
+│   │           │           │   │       ├── armory_dealer.png
+│   │           │           │   │       └── armory_dealer.png.mcmeta
+│   │           │           │   └── zombie_villager/
+│   │           │           │       └── profession/
+│   │           │           │           ├── armory_dealer.png
+│   │           │           │           └── armory_dealer.png.mcmeta
+│   │           │           ├── gui/
+│   │           │           │   └── armory_shop.png
+│   │           │           └── item/
+│   │           │               ├── netherite_ammo_box.png
+│   │           │               ├── spatial_ammo_box.png
+│   │           │               └── spatial_maid_ammo.png
+│   │           ├── data/
+│   │           │   ├── curios/
+│   │           │   │   └── tags/
+│   │           │   │       └── item/
+│   │           │   │           └── ammo_box.json
+│   │           │   ├── minecraft/
+│   │           │   │   └── tags/
+│   │           │   │       ├── block/
+│   │           │   │       │   └── mineable/
+│   │           │   │       │       └── pickaxe.json
+│   │           │   │       └── point_of_interest_type/
+│   │           │   │           └── acquirable_job_site.json
+│   │           │   └── more_easier_tacz/
+│   │           │       ├── loot_table/
+│   │           │       │   └── blocks/
+│   │           │       │       └── armory_guntech_table.json
+│   │           │       └── recipe/
+│   │           │           ├── armory_guntech_table.json
+│   │           │           ├── netherite_ammo_box.json
+│   │           │           ├── spatial_ammo_box.json
+│   │           │           └── spatial_maid_ammo.json
+│   │           ├── META-INF/
+│   │           │   └── neoforge.mods.toml
+│   │           ├── logo.png
+│   │           └── pack.mcmeta
+│   └── build.gradle
 ├── .gitignore
-├── LICENSE
-├── PROJECT_TREE.md
-├── README.md
 ├── build.gradle
-├── common/build.gradle
-├── common/src/main/java/com/example/moreeasiertacz/common/PriceRules.java
-├── forge/README.md
-├── forge/UNSUPPORTED.md
-├── forge/build.gradle
-├── gradle/wrapper/gradle-wrapper.properties
 ├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
-├── neoforge/build.gradle
-├── neoforge/src/main/java/com/example/moreeasiertacz/MoreEasierTacz.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/block/ArmoryGunTechTableBlock.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/client/ArmoryShopScreen.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/client/ClientModEvents.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/compat/touhou/TouhouMaidAmmoCompat.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/config/ShopConfig.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/crafting/NetheriteAmmoBoxUpgradeHandler.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/item/AbstractTaczAmmoBoxItem.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/item/NetheriteAmmoBoxItem.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/item/SpatialAmmoBoxItem.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/item/SpatialMaidAmmoItem.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/registry/ModBlocks.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/registry/ModCreativeTabs.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/registry/ModItems.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/registry/ModMenus.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/registry/ModVillagers.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/shop/ArmoryShopMenu.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/shop/PurchaseService.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/shop/ShopEntry.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/shop/TaczCatalog.java
-├── neoforge/src/main/java/com/example/moreeasiertacz/villager/ArmoryTrades.java
-├── neoforge/src/main/resources/META-INF/neoforge.mods.toml
-├── neoforge/src/main/resources/assets/more_easier_tacz/blockstates/armory_guntech_table.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/lang/en_us.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/lang/id_id.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/models/block/armory_guntech_table.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/models/item/armory_guntech_table.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/models/item/netherite_ammo_box.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/models/item/spatial_ammo_box.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/models/item/spatial_maid_ammo.json
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/armory_guntech_table.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_brass.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_copper.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_glass.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_panel.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_red.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_steel.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_surface.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/block/workbench_wood.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/entity/villager/profession/armory_dealer.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/entity/villager/profession/armory_dealer.png.mcmeta
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/entity/zombie_villager/profession/armory_dealer.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/entity/zombie_villager/profession/armory_dealer.png.mcmeta
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/gui/armory_shop.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/item/netherite_ammo_box.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/item/spatial_ammo_box.png
-├── neoforge/src/main/resources/assets/more_easier_tacz/textures/item/spatial_maid_ammo.png
-├── neoforge/src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json
-├── neoforge/src/main/resources/data/minecraft/tags/point_of_interest_type/acquirable_job_site.json
-├── neoforge/src/main/resources/data/more_easier_tacz/loot_table/blocks/armory_guntech_table.json
-├── neoforge/src/main/resources/data/more_easier_tacz/recipe/armory_guntech_table.json
-├── neoforge/src/main/resources/data/more_easier_tacz/recipe/netherite_ammo_box.json
-├── neoforge/src/main/resources/data/more_easier_tacz/recipe/spatial_ammo_box.json
-├── neoforge/src/main/resources/data/more_easier_tacz/recipe/spatial_maid_ammo.json
-├── neoforge/src/main/resources/logo.png
-├── neoforge/src/main/resources/pack.mcmeta
+├── LICENSE
+├── make_ammo_box_assets.py
+├── PROJECT_TREE.md
+├── README.md
 └── settings.gradle
 ```
